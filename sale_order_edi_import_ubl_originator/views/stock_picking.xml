@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+	<record id="view_picking_form" model="ir.ui.view">
+		<field name="name">stock.picking.form.originator.partner</field>
+		<field name="model">stock.picking</field>
+		<field name="inherit_id" ref="stock.view_picking_form" />
+		<field name="arch" type="xml">
+            <xpath expr="//div[@class='o_td_label']/../field[@name='picking_type_id']" position="before">
+                <field name="originator_partner_id"  readonly="1" invisible="not originator_partner_id" />
+		    </xpath>
+		</field>
+	</record>
+</odoo>
