@@ -217,6 +217,8 @@ class StockPicking(models.Model):
             picking_net_weight += move.product_qty * move.product_id.net_weight
             picking_gross_weight += move.product_qty * move.product_id.weight
 
+        self.picking_extra_content(shipment_root, ns)
+
         gross_weight_sum_picking = etree.SubElement(
             shipment_root, ns["cbc"] + "GrossWeightMeasure", unitCode="KG"
         )
@@ -417,6 +419,18 @@ class StockPicking(models.Model):
             line_actual_package_quantity.text = ""
 
         return xml_root
+
+    @api.model
+    def picking_extra_content(self, shipment_root, ns):
+        sscc_picking = etree.SubElement(
+            shipment_root, ns["cbc"] + "SSCC"
+        )
+        sscc_picking.text = str(self.sscc) or ""
+
+        package_type_picking = etree.SubElement(
+            shipment_root, ns["cbc"] + "PackageType"
+        )
+        package_type_picking.text = str(self.edi_shipping_package) or ""
 
     @api.model
     def _ubl_add_order_reference(self, sale, parent_node, ns, version="2.1"):
