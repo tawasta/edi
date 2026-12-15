@@ -21,7 +21,7 @@
 {
     "name": "Despatch Advice UBL",
     "summary": "Despatch Advice UBL",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Stock",
     "website": "https://github.com/tawasta/edi",
     "author": "Futural",
@@ -37,6 +37,7 @@
         "product_net_weight",
         "sale_stock",
         "stock_picking_volume",
+        "stock_picking_edi_fields",
         "sale_order_line_reference",
     ],
     "data": [
