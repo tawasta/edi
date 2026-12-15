@@ -21,7 +21,7 @@
 {
     "name": "Generate EDI file for an invoice with Apix backend",
     "summary": "Generate EDI file for an invoice with Apix backend",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Account",
     "website": "https://github.com/tawasta/edi",
     "author": "Futural",
