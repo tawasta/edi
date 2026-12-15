@@ -38,6 +38,7 @@
         "sale_stock",
         "stock_picking_volume",
         "stock_picking_edi_fields",
+        "stock_picking_sscc",
         "sale_order_line_reference",
     ],
     "data": [
