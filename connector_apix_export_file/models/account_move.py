@@ -10,7 +10,7 @@ _logger = logging.getLogger(__name__)
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    edi_file_generated = fields.Boolean(default=False, copy=False)
+    edi_file_generated = fields.Boolean(default=False, copy=False, tracking=True)
 
     def action_einvoice_send(self):
         for record in self:
