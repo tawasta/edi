@@ -47,9 +47,9 @@ class AccountMove(models.Model):
             if ubl_file_path:
                 for edi_invoice in record.edi_document_ids:
                     attach = edi_invoice.attachment_id
-                    file_path = Path(f"{ubl_file_path}{attach.name}")
+                    file_path = Path(ubl_file_path) / attach.name
                     with open(file_path, "wb") as file:
-                        content = attach.raw.decode("utf-8") if attach.raw else ""
+                        content = attach.raw or b""
                         file.write(content)
 
             record.write(
