@@ -283,7 +283,7 @@ class StockPicking(models.Model):
                 despatch_root, ns["cac"] + "OrderLineReference"
             )
             line_id = etree.SubElement(sale_line_root, ns["cbc"] + "LineID")
-            line_id.text = str(sale_line.id)
+            line_id.text = str(sale_line.sequence)
             sale_line_id = etree.SubElement(
                 sale_line_root, ns["cbc"] + "SalesOrderLineID"
             )
@@ -481,8 +481,8 @@ class StockPicking(models.Model):
             )
         party_name = etree.SubElement(party, ns["cac"] + "PartyName")
         name = etree.SubElement(party_name, ns["cbc"] + "Name")
-        name.text = "null"
-        # name.text = commercial_partner.name
+        #name.text = "null"
+        name.text = commercial_partner.name
 
     @api.model
     def _ubl_add_delivery_customer_party(
