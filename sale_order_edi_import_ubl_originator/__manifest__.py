@@ -21,7 +21,7 @@
 {
     "name": "Sale Order Import UBL Originator Partner",
     "summary": "Extract OriginatorCustomerParty from sale UBL",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sale Management",
     "website": "https://github.com/tawasta/edi",
     "author": "Futural",

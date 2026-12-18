@@ -28,6 +28,7 @@ class SaleOrderImport(models.TransientModel):
             originator_dict = self.base_ubl.ubl_parse_customer_party(
                 originator_partner_xpath[0], ns
             )
+            originator_dict_unchanged = originator_dict.copy()
             if "contact" in originator_dict.keys():
                 originator_dict.pop("contact")
             if "id_number" in originator_dict.keys():
@@ -43,8 +44,42 @@ class SaleOrderImport(models.TransientModel):
                 domain=None,
                 raise_exception=False,
             )
+
+            if not originator_id:
+                originator_id = self.search_originator_with_scheme(
+                    originator_dict_unchanged
+                )
+
             if not originator_id:
                 originator_id = self.env["res.partner"].create(originator_dict)
 
             res["originator_id"] = originator_id.id
         return res
+
+    def search_originator_with_scheme(self, originator_dict_unchanged):
+        edicode = False
+        vat = False
+        originator_id = False
+
+        # Frist still try to search by Edicode with schemeID
+        scheme_values = []
+        scheme_values = originator_dict_unchanged.get("id_number", [])
+
+        if scheme_values:
+            for value_scheme in scheme_values:
+                if len(value_scheme) == 2:
+                    value, scheme = (
+                        value_scheme.get("value", False),
+                        value_scheme.get("schemeID", False),
+                    )
+                    if value and scheme:
+                        if scheme == "ISO 6523":
+                            edicode = value
+                        elif scheme == "FI:ORGNR":
+                            vat = value
+
+            if edicode and vat:
+                originator_id = self.env["res.partner"].search(
+                    [("edicode", "=", edicode), ("vat", "=", vat)]
+                )
+        return originator_id

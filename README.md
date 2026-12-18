@@ -14,6 +14,6 @@ addon | version | maintainers | summary
 [connector_apix_export_file](connector_apix_export_file/) | 19.0.1.0.2 |  | Generate EDI file for an invoice with Apix backend
 [connector_apix_factoring](connector_apix_factoring/) | 19.0.1.0.0 |  | Add factoring support for Apix invoices
 [despatch_advice_export_ubl](despatch_advice_export_ubl/) | 19.0.1.0.2 |  | Despatch Advice UBL
-[sale_order_edi_import_ubl_originator](sale_order_edi_import_ubl_originator/) | 19.0.1.0.0 |  | Extract OriginatorCustomerParty from sale UBL
+[sale_order_edi_import_ubl_originator](sale_order_edi_import_ubl_originator/) | 19.0.1.0.1 |  | Extract OriginatorCustomerParty from sale UBL
 
 [//]: # (end addons)
