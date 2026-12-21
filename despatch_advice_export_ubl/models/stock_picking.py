@@ -209,7 +209,9 @@ class StockPicking(models.Model):
         shipment_root = etree.SubElement(xml_root, ns["cac"] + "Shipment")
 
         picking_name = etree.SubElement(shipment_root, ns["cbc"] + "ID")
-        picking_name.text = self.name
+
+        sscc_code = str(self.sscc) or ""
+        picking_name.text = sscc_code or self.name
 
         picking_net_weight = 0
         picking_gross_weight = 0
@@ -422,15 +424,49 @@ class StockPicking(models.Model):
 
     @api.model
     def picking_extra_content(self, shipment_root, ns):
-        sscc_picking = etree.SubElement(
-            shipment_root, ns["cbc"] + "SSCC"
+        delivery_root = etree.SubElement(
+            shipment_root, ns["cac"] + "Delivery"
         )
-        sscc_picking.text = str(self.sscc) or ""
+        actual_delivery_date = etree.SubElement(
+            delivery_root, ns["cbc"] + "ActualDeliveryDate"
+        )
+        actual_delivery_date.text = str(self.scheduled_date) or ""
 
-        package_type_picking = etree.SubElement(
-            shipment_root, ns["cbc"] + "PackageType"
+        transport_handling_unit = etree.SubElement(
+            shipment_root, ns["cac"] + "TransportHandlingUnit"
         )
-        package_type_picking.text = str(self.edi_shipping_package) or ""
+        actual_package = etree.SubElement(
+            transport_handling_unit, ns["cac"] + "ActualPackage"
+        )
+
+        measurement_dimension_volume = etree.SubElement(
+            actual_package, ns["cac"] + "MeasurementDimension"
+        )
+        measurement_volume_attribute = etree.SubElement(
+            measurement_dimension_volume, ns["cbc"] + "AttributeID"
+        )
+        measurement_volume_attribute.text = "volume"
+        measurement_volume_value = etree.SubElement(
+            measurement_dimension_volume, ns["cbc"] + "Measure", unitCode="MTQ"
+        )
+        measurement_volume_value.text = str(self.edi_shipping_volume) or ""
+
+        measurement_dimension_weight = etree.SubElement(
+            actual_package, ns["cac"] + "MeasurementDimension"
+        )
+        measurement_weight_attribute = etree.SubElement(
+            measurement_dimension_weight, ns["cbc"] + "AttributeID"
+        )
+        measurement_weight_attribute.text = "weight"
+        measurement_weight_value = etree.SubElement(
+            measurement_dimension_weight, ns["cbc"] + "Measure", unitCode="KGM"
+        )
+        measurement_weight_value.text = str(self.edi_shipping_weight) or ""
+
+        packaging_type_code = etree.SubElement(
+            actual_package, ns["cac"] + "PackagingTypeCode"
+        )
+        packaging_type_code.text = str(self.edi_shipping_package) or ""
 
     @api.model
     def _ubl_add_order_reference(self, sale, parent_node, ns, version="2.1"):
