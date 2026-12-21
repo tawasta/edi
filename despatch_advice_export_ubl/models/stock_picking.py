@@ -285,11 +285,34 @@ class StockPicking(models.Model):
                 despatch_root, ns["cac"] + "OrderLineReference"
             )
             line_id = etree.SubElement(sale_line_root, ns["cbc"] + "LineID")
-            line_id.text = str(sale_line.sequence)
+
+            sequence_module_installed = (
+                self.env["ir.module.module"]
+                .sudo()
+                .search(
+                    [
+                        ("name", "=", "sale_order_line_sequence"),
+                        ("state", "=", "installed"),
+                    ]
+                )
+            )
+
+            if ('visible_sequence' in self.env['sale.order.line']._fields
+                    and sequence_module_installed):
+                line_id.text = str(sale_line.visible_sequence)
+            else:
+                line_id.text = str(sale_line.sequence)
+
             sale_line_id = etree.SubElement(
                 sale_line_root, ns["cbc"] + "SalesOrderLineID"
             )
-            sale_line_id.text = str(sale_line.sequence)
+
+            if ('visible_sequence' in self.env['sale.order.line']._fields
+                    and sequence_module_installed):
+                sale_line_id.text = str(sale_line.visible_sequence)
+            else:
+                sale_line_id.text = str(sale_line.sequence)
+
             if sale_line.order_id.client_order_ref:
                 order_root = etree.SubElement(
                     sale_line_root, ns["cbc"] + "OrderReference"

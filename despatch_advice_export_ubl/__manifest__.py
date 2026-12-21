@@ -21,7 +21,7 @@
 {
     "name": "Despatch Advice UBL",
     "summary": "Despatch Advice UBL",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "category": "Stock",
     "website": "https://github.com/tawasta/edi",
     "author": "Futural",
