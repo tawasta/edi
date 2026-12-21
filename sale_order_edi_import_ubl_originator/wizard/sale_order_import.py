@@ -8,7 +8,8 @@ class SaleOrderImport(models.TransientModel):
         res = super()._prepare_order(
             parsed_order=parsed_order, price_source=price_source
         )
-        res["originator_partner_id"] = parsed_order.get("originator_id")
+        if res:
+            res["originator_partner_id"] = parsed_order.get("originator_id")
         return res
 
     def parse_ubl_sale_order(self, xml_root):
