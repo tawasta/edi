@@ -387,17 +387,17 @@ class StockPicking(models.Model):
             line_shipment_root = etree.SubElement(despatch_root, ns["cac"] + "Shipment")
 
             line_despatch_id = etree.SubElement(line_shipment_root, ns["cbc"] + "ID")
-            line_despatch_id.text = move.picking_id.name
+            line_despatch_id.text = move.picking_id.id
 
-            line_gross_weight_sum_picking = etree.SubElement(
+            line_gross_weight_move = etree.SubElement(
                 line_shipment_root, ns["cbc"] + "GrossWeightMeasure", unitCode="KG"
             )
-            line_gross_weight_sum_picking.text = str(picking_gross_weight)
+            line_gross_weight_move.text = str(move.weight)
 
-            line_volume_sum_picking = etree.SubElement(
+            line_volume_move = etree.SubElement(
                 line_shipment_root, ns["cbc"] + "GrossVolumeMeasure", unitCode="MTQ"
             )
-            line_volume_sum_picking.text = str(self.volume)
+            line_volume_move.text = str(move.volume)
 
             line_goods_item_root = etree.SubElement(
                 line_shipment_root, ns["cac"] + "GoodsItem"
@@ -434,7 +434,8 @@ class StockPicking(models.Model):
             line_transport_trace = etree.SubElement(
                 line_transport_unit_root, ns["cbc"] + "TraceID"
             )
-            line_transport_trace.text = ""
+            sscc_code = str(self.sscc) or ""
+            line_transport_trace.text = sscc_code
             line_actual_package_root = etree.SubElement(
                 line_transport_unit_root, ns["cac"] + "ActualPackage"
             )
