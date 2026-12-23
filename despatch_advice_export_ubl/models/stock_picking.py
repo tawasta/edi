@@ -396,7 +396,7 @@ class StockPicking(models.Model):
             line_shipment_root = etree.SubElement(despatch_root, ns["cac"] + "Shipment")
 
             line_despatch_id = etree.SubElement(line_shipment_root, ns["cbc"] + "ID")
-            line_despatch_id.text = move.picking_id.id
+            line_despatch_id.text = str(move.picking_id.id)
 
             line_gross_weight_move = etree.SubElement(
                 line_shipment_root, ns["cbc"] + "GrossWeightMeasure", unitCode="KG"
