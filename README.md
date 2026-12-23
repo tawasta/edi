@@ -13,7 +13,7 @@ addon | version | maintainers | summary
 [account_edi_finvoice_factoring](account_edi_finvoice_factoring/) | 19.0.1.0.1 |  | Add factoring agreement details to Finvoice 3.0 EDI
 [connector_apix_export_file](connector_apix_export_file/) | 19.0.1.0.2 |  | Generate EDI file for an invoice with Apix backend
 [connector_apix_factoring](connector_apix_factoring/) | 19.0.1.0.0 |  | Add factoring support for Apix invoices
-[despatch_advice_export_ubl](despatch_advice_export_ubl/) | 19.0.1.0.5 |  | Despatch Advice UBL
+[despatch_advice_export_ubl](despatch_advice_export_ubl/) | 19.0.1.0.6 |  | Despatch Advice UBL
 [sale_order_edi_import_ubl_originator](sale_order_edi_import_ubl_originator/) | 19.0.1.0.2 |  | Extract OriginatorCustomerParty from sale UBL
 
 [//]: # (end addons)
