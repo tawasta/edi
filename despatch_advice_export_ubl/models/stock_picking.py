@@ -241,6 +241,15 @@ class StockPicking(models.Model):
         )
         total_transport_qty_picking.text = str(0.00)
 
+        if self.picking_type_id.code != "dropship":
+            consignment_root = etree.SubElement(shipment_root, ns["cac"] + "Consignment")
+            consignment_id = etree.SubElement(consignment_root, ns["cbc"] + "ID")
+            consignment_id.text = str(self.consignment_number) or ""
+            consignment_party = etree.SubElement(consignment_root, ns["cac"] + "ConsigneeParty")
+            consignment_identification_root = etree.SubElement(consignment_party, ns["cac"] + "PartyIdentification")
+            consignment_identification_id = etree.SubElement(consignment_identification_root, ns["cbc"] + "ID")
+            consignment_identification_id.text = str(self.consignment_number) or ""
+
         goods_item_picking = etree.SubElement(shipment_root, ns["cac"] + "GoodsItem")
 
         goods_item_gross_weight = etree.SubElement(
